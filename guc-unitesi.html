@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hibrit Güç Ünitesi | F1 Tech Lab</title>
+    <style>
+        :root { --bg-dark: #0f1115; --bg-card: #181b22; --accent: #e10600; --text-main: #f1f5f9; --text-muted: #94a3b8; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
+        nav { background: #15181e; border-bottom: 2px solid var(--accent); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 900; color: #fff; text-decoration: none; }
+        .logo span { color: var(--accent); }
+        .nav-links { list-style: none; display: flex; gap: 1.5rem; }
+        .nav-links a { color: var(--text-main); text-decoration: none; font-weight: 500; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+        .container { max-width: 1100px; margin: 2rem auto; padding: 0 5%; }
+        h1 { border-left: 5px solid var(--accent); padding-left: 1rem; margin-bottom: 1.5rem; }
+
+        .mode-panel { background: var(--bg-card); padding: 2rem; border-radius: 12px; margin-bottom: 2rem; }
+        .mode-buttons { display: flex; gap: 1rem; margin: 1rem 0 1.5rem; flex-wrap: wrap; }
+        .mode-btn {
+            background: #262a34; color: #fff; border: 1px solid #3f4656; padding: 0.7rem 1.4rem;
+            border-radius: 6px; cursor: pointer; font-weight: bold;
+        }
+        .mode-btn.active { background: var(--accent); border-color: var(--accent); }
+        
+        .bar-group { margin-bottom: 1rem; }
+        .bar-label { display: flex; justify-content: space-between; margin-bottom: 0.3rem; font-size: 0.9rem; }
+        .bar-bg { background: #101318; height: 14px; border-radius: 7px; overflow: hidden; }
+        .bar-fill { height: 100%; background: var(--accent); transition: width 0.5s ease; }
+
+        .components { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+        .comp-box { background: var(--bg-card); padding: 1.5rem; border-radius: 10px; border-bottom: 3px solid #334155; }
+        .comp-box h3 { color: #38bdf8; margin-bottom: 0.5rem; }
+        .comp-box p { color: var(--text-muted); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">F1<span>TECH</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="aerodinami.html">Aerodinami</a></li>
+            <li><a href="guc-unitesi.html" class="active">Güç Ünitesi</a></li>
+            <li><a href="lastikler.html">Lastikler & Pit</a></li>
+            <li><a href="takimlar.html">Takımlar</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>1.6L V6 Turbo Hibrit Güç Ünitesi</h1>
+
+        <div class="mode-panel">
+            <h2>Direksiyon Motor Haritası (Engine Mode) Seçici</h2>
+            <p style="color: var(--text-muted);">Sürüş modunu değiştirerek içten yanmalı motor ve batarya dağılımını inceleyin:</p>
+            
+            <div class="mode-buttons">
+                <button class="mode-btn active" onclick="setMode('quali', this)">Sıralama (Qualifying)</button>
+                <button class="mode-btn" onclick="setMode('race', this)">Yarış Temposu (Race)</button>
+                <button class="mode-btn" onclick="setMode('harvest', this)">Batarya Şarj (Harvest)</button>
+            </div>
+
+            <div class="bar-group">
+                <div class="bar-label"><span>Toplam Güç Çıkışı</span><span id="powerText">1020 HP</span></div>
+                <div class="bar-bg"><div class="bar-fill" id="powerBar" style="width: 100%;"></div></div>
+            </div>
+            <div class="bar-group">
+                <div class="bar-label"><span>ERS Elektrik Desteği (MGU-K)</span><span id="ersText">163 HP (Tam Kapasite)</span></div>
+                <div class="bar-bg"><div class="bar-fill" id="ersBar" style="width: 100%; background: #38bdf8;"></div></div>
+            </div>
+            <div class="bar-group">
+                <div class="bar-label"><span>Yakıt Tüketim Oranı</span><span id="fuelText">%100 (Maksimum Akış)</span></div>
+                <div class="bar-bg"><div class="bar-fill" id="fuelBar" style="width: 95%; background: #eab308;"></div></div>
+            </div>
+        </div>
+
+        <div class="components">
+            <div class="comp-box">
+                <h3>ICE (İçten Yanmalı Motor)</h3>
+                <p>1.6 litre hacminde, 90 derece açılı V6 silindir düzenine sahip, dakikada 15.000 devire ulaşabilen %50+ termal verimli motordur.</p>
+            </div>
+            <div class="comp-box">
+                <h3>MGU-K (Kinetik)</h3>
+                <p>Frenleme sırasında açığa çıkan kinetik enerjiyi elektrik enerjisine dönüştürür ve hızlanmada krank miline 120 kW (163 HP) ek güç sağlar.</p>
+            </div>
+            <div class="comp-box">
+                <h3>MGU-H (Isı)</h3>
+                <p>Turboşarjın egzoz gazlarından elde ettiği ısı enerjisini elektriğe çevirir; turbo gecikmesini (turbo lag) sıfıra indirir.</p>
+            </div>
+            <div class="comp-box">
+                <h3>ES (Enerji Deposu)</h3>
+                <p>Yakıt deposunun altında yer alan, lityum-iyon hücrelerden oluşan ve tur başına 4 MJ enerji aktarabilen yüksek yoğunluklu bataryadır.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modes = {
+            quali: { power: "1020 HP", pW: "100%", ers: "163 HP (Tam Kapasite)", eW: "100%", fuel: "%100 (Maksimum Akış)", fW: "95%" },
+            race: { power: "950 HP", pW: "85%", ers: "110 HP (Dengeli)", eW: "70%", fuel: "%82 (Tasarruflu)", fW: "75%" },
+            harvest: { power: "840 HP", pW: "65%", ers: "0 HP (Şarj Modu)", eW: "15%", fuel: "%70 (Düşük Tüketim)", fW: "55%" }
+        };
+
+        function setMode(modeKey, btnElement) {
+            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            const data = modes[modeKey];
+            document.getElementById('powerText').innerText = data.power;
+            document.getElementById('powerBar').style.width = data.pW;
+            document.getElementById('ersText').innerText = data.ers;
+            document.getElementById('ersBar').style.width = data.eW;
+            document.getElementById('fuelText').innerText = data.fuel;
+            document.getElementById('fuelBar').style.width = data.fW;
+        }
+    </script>
+</body>
+</html>
