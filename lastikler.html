@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lastikler & Pit-Stop | F1 Tech Lab</title>
+    <style>
+        :root { --bg-dark: #0f1115; --bg-card: #181b22; --accent: #e10600; --text-main: #f1f5f9; --text-muted: #94a3b8; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
+        nav { background: #15181e; border-bottom: 2px solid var(--accent); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 900; color: #fff; text-decoration: none; }
+        .logo span { color: var(--accent); }
+        .nav-links { list-style: none; display: flex; gap: 1.5rem; }
+        .nav-links a { color: var(--text-main); text-decoration: none; font-weight: 500; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+        .container { max-width: 1100px; margin: 2rem auto; padding: 0 5%; }
+        h1 { border-left: 5px solid var(--accent); padding-left: 1rem; margin-bottom: 1.5rem; }
+
+        /* Tyres Grid */
+        .tyres { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-bottom: 3rem; }
+        .tyre-card { background: var(--bg-card); padding: 1.5rem; border-radius: 10px; text-align: center; }
+        .tyre-ring {
+            width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem;
+            border: 10px solid #333; display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 1.2rem;
+        }
+        .soft { border-color: #ef4444; color: #ef4444; }
+        .medium { border-color: #eab308; color: #eab308; }
+        .hard { border-color: #f8fafc; color: #f8fafc; }
+        .inter { border-color: #22c55e; color: #22c55e; }
+        .wet { border-color: #3b82f6; color: #3b82f6; }
+
+        /* Pit-Stop Reaction Game */
+        .pit-game {
+            background: var(--bg-card); padding: 2rem; border-radius: 12px; text-align: center;
+            border: 1px solid #2b303c;
+        }
+        .lights { display: flex; justify-content: center; gap: 1rem; margin: 1.5rem 0; }
+        .light { width: 35px; height: 35px; border-radius: 50%; background: #262a34; transition: 0.1s; }
+        .light.red { background: #ef4444; box-shadow: 0 0 15px #ef4444; }
+        .light.green { background: #22c55e; box-shadow: 0 0 15px #22c55e; }
+        
+        .pit-btn {
+            padding: 1rem 2.5rem; font-size: 1.1rem; font-weight: bold; border: none; border-radius: 8px;
+            background: var(--accent); color: #fff; cursor: pointer;
+        }
+        #pitResult { margin-top: 1.2rem; font-size: 1.2rem; font-weight: bold; min-height: 1.8rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">F1<span>TECH</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="aerodinami.html">Aerodinami</a></li>
+            <li><a href="guc-unitesi.html">Güç Ünitesi</a></li>
+            <li><a href="lastikler.html" class="active">Lastikler & Pit</a></li>
+            <li><a href="takimlar.html">Takımlar</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>Pirelli Lastik Hamurları & Pit-Stop</h1>
+
+        <div class="tyres">
+            <div class="tyre-card">
+                <div class="tyre-ring soft">S</div>
+                <h3>Soft (Yumuşak)</h3>
+                <p style="color:var(--text-muted); font-size:0.85rem;">Maksimum yol tutuşu ve hız, ancak hızlı aşınma. Sıralama turları için idealdir.</p>
+            </div>
+            <div class="tyre-card">
+                <div class="tyre-ring medium">M</div>
+                <h3>Medium (Orta)</h3>
+                <p style="color:var(--text-muted); font-size:0.85rem;">Performans ve dayanıklılık arasında en dengeli hamurdur.</p>
+            </div>
+            <div class="tyre-card">
+                <div class="tyre-ring hard">H</div>
+                <h3>Hard (Sert)</h3>
+                <p style="color:var(--text-muted); font-size:0.85rem;">Uzun yarış stintleri için tasarlanmıştır. Isınması daha uzun sürer.</p>
+            </div>
+            <div class="tyre-card">
+                <div class="tyre-ring inter">I</div>
+                <h3>Intermediate</h3>
+                <p style="color:var(--text-muted); font-size:0.85rem;">Hafif yağışlı ve kurumaya başlayan pist koşulları için oluklu yapı.</p>
+            </div>
+            <div class="tyre-card">
+                <div class="tyre-ring wet">W</div>
+                <h3>Full Wet</h3>
+                <p style="color:var(--text-muted); font-size:0.85rem;">Yoğun yağmurda saniyede 85 litre suyu tahliye edebilen derin kanallı lastik.</p>
+            </div>
+        </div>
+
+        <div class="pit-game">
+            <h2>Pit-Stop Reaksiyon Testi</h2>
+            <p style="color: var(--text-muted);">"Başlat"a basın, ışıklar yeşile döndüğü anda bijon tabancasına tıklayın! (F1 Rekoru: 1.80 sn)</p>
+            
+            <div class="lights">
+                <div class="light" id="l1"></div>
+                <div class="light" id="l2"></div>
+                <div class="light" id="l3"></div>
+            </div>
+
+            <button class="pit-btn" id="gameBtn" onclick="handlePitGame()">Testi Başlat</button>
+            <div id="pitResult"></div>
+        </div>
+    </div>
+
+    <script>
+        let state = 'idle'; // idle, waiting, ready
+        let startTime = 0;
+        let timeoutId;
+
+        function handlePitGame() {
+            const btn = document.getElementById('gameBtn');
+            const res = document.getElementById('pitResult');
+            const lights = [document.getElementById('l1'), document.getElementById('l2'), document.getElementById('l3')];
+
+            if (state === 'idle') {
+                state = 'waiting';
+                res.innerText = "Yeşil ışığı bekleyin...";
+                res.style.color = "#eab308";
+                btn.innerText = "BEKLE...";
+                lights.forEach(l => { l.className = 'light red'; });
+
+                const randomDelay = Math.floor(Math.random() * 2500) + 1500;
+                timeoutId = setTimeout(() => {
+                    state = 'ready';
+                    lights.forEach(l => { l.className = 'light green'; });
+                    btn.innerText = "LASTİĞİ TAK!";
+                    btn.style.background = "#22c55e";
+                    startTime = performance.now();
+                }, randomDelay);
+
+            } else if (state === 'waiting') {
+                clearTimeout(timeoutId);
+                state = 'idle';
+                lights.forEach(l => l.className = 'light');
+                res.innerText = "Erken çıkış (Jump Start)! Ceza aldınız.";
+                res.style.color = "#ef4444";
+                btn.innerText = "Tekrar Dene";
+
+            } else if (state === 'ready') {
+                const reaction = ((performance.now() - startTime) / 1000).toFixed(3);
+                const simulatedPit = (parseFloat(reaction) + 1.65).toFixed(2);
+                state = 'idle';
+                lights.forEach(l => l.className = 'light');
+                btn.style.background = "#e10600";
+                btn.innerText = "Tekrar Dene";
+                res.style.color = "#38bdf8";
+                res.innerText = `Reaksiyon: ${reaction} sn | Tahmini Pit-Stop: ${simulatedPit} sn!`;
+            }
+        }
+    </script>
+</body>
+</html>
