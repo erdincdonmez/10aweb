@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aerodinami & Şasi | F1 Tech Lab</title>
+    <style>
+        :root { --bg-dark: #0f1115; --bg-card: #181b22; --accent: #e10600; --text-main: #f1f5f9; --text-muted: #94a3b8; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
+        nav { background: #15181e; border-bottom: 2px solid var(--accent); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 900; color: #fff; text-decoration: none; }
+        .logo span { color: var(--accent); }
+        .nav-links { list-style: none; display: flex; gap: 1.5rem; }
+        .nav-links a { color: var(--text-main); text-decoration: none; font-weight: 500; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+        .container { max-width: 1100px; margin: 2rem auto; padding: 0 5%; }
+        h1 { border-left: 5px solid var(--accent); padding-left: 1rem; margin-bottom: 1.5rem; }
+        
+        /* Interactive DRS Box */
+        .drs-simulator {
+            background: var(--bg-card); padding: 2rem; border-radius: 12px; border: 1px solid #2b303c;
+            margin-bottom: 2.5rem; text-align: center;
+        }
+        .wing-visual {
+            width: 260px; height: 120px; margin: 1.5rem auto; position: relative;
+            background: #101318; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            overflow: hidden; border: 1px dashed #334155;
+        }
+        .main-plane {
+            width: 140px; height: 14px; background: #cbd5e1; border-radius: 4px;
+            position: absolute; bottom: 30px; transform: rotate(-10deg);
+        }
+        .flap {
+            width: 140px; height: 12px; background: var(--accent); border-radius: 4px;
+            position: absolute; bottom: 52px; transform-origin: right center;
+            transform: rotate(-35deg); transition: transform 0.4s ease;
+        }
+        .drs-open .flap { transform: rotate(0deg); }
+        
+        .airflow {
+            position: absolute; top: 20px; left: -100%; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+            animation: wind 1.5s linear infinite;
+        }
+        @keyframes wind { 100% { left: 100%; } }
+
+        button {
+            background: var(--accent); color: white; border: none; padding: 0.8rem 1.8rem;
+            font-size: 1rem; font-weight: bold; border-radius: 6px; cursor: pointer; transition: 0.2s;
+        }
+        button:hover { background: #b80500; }
+        .telemetry { display: flex; justify-content: center; gap: 2rem; margin-top: 1.5rem; }
+        .telemetry div { background: #101318; padding: 0.8rem 1.5rem; border-radius: 6px; }
+
+        /* Aero Parts */
+        .parts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .part-card { background: var(--bg-card); padding: 1.5rem; border-radius: 10px; }
+        .part-card h3 { color: var(--accent); margin-bottom: 0.5rem; }
+        .part-card p { color: var(--text-muted); font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">F1<span>TECH</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="aerodinami.html" class="active">Aerodinami</a></li>
+            <li><a href="guc-unitesi.html">Güç Ünitesi</a></li>
+            <li><a href="lastikler.html">Lastikler & Pit</a></li>
+            <li><a href="takimlar.html">Takımlar</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>Aerodinami & Şasi Mühendisliği</h1>
+
+        <div class="drs-simulator">
+            <h2>İnteraktif DRS (Sürtünme Azaltma Sistemi) Simülatörü</h2>
+            <p style="color: var(--text-muted); margin-top: 0.5rem;">Arka kanat üst plakasını açarak düzlük hızı ve yere basma kuvveti değişimini gözlemleyin.</p>
+            
+            <div class="wing-visual" id="wingBox">
+                <div class="airflow"></div>
+                <div class="flap"></div>
+                <div class="main-plane"></div>
+            </div>
+
+            <button id="drsBtn" onclick="toggleDRS()">DRS AÇ (AKTİF ET)</button>
+
+            <div class="telemetry">
+                <div>Durum: <strong id="drsStatus" style="color:#ef4444;">KAPALI</strong></div>
+                <div>Maks. Hız: <strong id="speedVal">318 km/s</strong></div>
+                <div>Sürtünme (Drag): <strong id="dragVal">%100</strong></div>
+            </div>
+        </div>
+
+        <div class="parts-grid">
+            <div class="part-card">
+                <h3>Ön Kanat (Front Wing)</h3>
+                <p>Hava akışıyla ilk temas eden parçadır. Hem ön lastiklere yere basma kuvveti sağlar hem de havayı aracın yan taraflarına ve tabanına yönlendirir.</p>
+            </div>
+            <div class="part-card">
+                <h3>Venturi Tünelleri (Taban)</h3>
+                <p>Aracın altında düşük basınç bölgesi oluşturarak "Yer Etkisi" (Ground Effect) yaratır. Kirli havayı azaltarak araçların birbirini yakından takip etmesini sağlar.</p>
+            </div>
+            <div class="part-card">
+                <h3>Halo Güvenlik Sistemi</h3>
+                <p>Titanyumdan üretilen ve 12 tonluk yüke dayanabilen kokpit koruma yapısıdır. Sürücünün baş bölgesini yüksek hızlı darbelere karşı korur.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isOpen = false;
+        function toggleDRS() {
+            isOpen = !isOpen;
+            const wingBox = document.getElementById('wingBox');
+            const btn = document.getElementById('drsBtn');
+            const status = document.getElementById('drsStatus');
+            const speed = document.getElementById('speedVal');
+            const drag = document.getElementById('dragVal');
+
+            if (isOpen) {
+                wingBox.classList.add('drs-open');
+                btn.innerText = "DRS KAPAT";
+                status.innerText = "AÇIK";
+                status.style.color = "#22c55e";
+                speed.innerText = "342 km/s (+24)";
+                drag.innerText = "%82 (-%18)";
+            } else {
+                wingBox.classList.remove('drs-open');
+                btn.innerText = "DRS AÇ (AKTİF ET)";
+                status.innerText = "KAPALI";
+                status.style.color = "#ef4444";
+                speed.innerText = "318 km/s";
+                drag.innerText = "%100";
+            }
+        }
+    </script>
+</body>
+</html>
